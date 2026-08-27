@@ -1,0 +1,1 @@
+savedcmd_/home/test/Downloads/snn/drivers/snn_driver/Module.symvers :=  scripts/mod/modpost -M   -E     -o /home/test/Downloads/snn/drivers/snn_driver/Module.symvers -T /home/test/Downloads/snn/drivers/snn_driver/modules.order -i Module.symvers -e 

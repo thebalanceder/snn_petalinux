@@ -1,0 +1,1 @@
+savedcmd_/home/test/Downloads/snn/drivers/snn_driver/snn_driver.mod := printf '%s\n'   snn_driver.o | awk '!x[$$0]++ { print("/home/test/Downloads/snn/drivers/snn_driver/"$$0) }' > /home/test/Downloads/snn/drivers/snn_driver/snn_driver.mod

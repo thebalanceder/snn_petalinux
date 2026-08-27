@@ -1,0 +1,20 @@
+# verify device node exists
+ls /dev/snn
+
+# probe version and status
+snn_test probe
+
+# dump all registers
+snn_test dump
+
+# config and run (type=1, baseline=128, channels=4)
+snn_test set_encoder 1 128 4 
+snn_test run
+
+# or step by step
+snn_test write 0x10 0x81
+snn_test read 0x70
+snn_test read 0x80
+
+# wait for completion (blocks until ap_done interrupt)
+snn_test reset

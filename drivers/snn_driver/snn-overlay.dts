@@ -1,0 +1,31 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    compatible = "xlnx,zynqmp";
+
+    fragment@0 {
+        target = <&fpga_full>;
+        overlay0: __overlay__ {
+            fpga-region;
+            fpga-manager = <&fpga_mgr>;
+        };
+    };
+
+    fragment@1 {
+        target = <&fpga_full>;
+        __overlay__ {
+            #address-cells = <2>;
+            #size-cells = <1>;
+
+            snn_axi: snn_top_wrapper@a0000000 {
+                compatible = "xlnx,snn-top-wrapper-1.0";
+                reg = <0x0 0xa0000000 0x0 0x1000>;
+                clocks = <&zynqmp_clk 71>, <&zynqmp_clk 71>;
+                clock-names = "ap_clk", "s_axi_ctrl_aclk";
+                interrupt-parent = <&gic>;
+                interrupts = <0 89 4>;
+            };
+        };
+    };
+};
